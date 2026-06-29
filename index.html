@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Country Explorer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <div class="header__brand">
+        <svg class="header__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+        </svg>
+        <h1>Country Explorer</h1>
+      </div>
+      <p class="header__tagline">Discover countries around the world</p>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="container">
+      <section class="controls" aria-label="Search and filter countries">
+        <div class="search-box">
+          <svg class="search-box__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/>
+            <path d="m21 21-4.35-4.35"/>
+          </svg>
+          <input
+            type="search"
+            id="search-input"
+            class="search-box__input"
+            placeholder="Search by country name..."
+            autocomplete="off"
+            aria-label="Search countries"
+          />
+        </div>
+
+        <div class="region-filters" role="group" aria-label="Filter by region">
+          <button class="region-btn active" data-region="all">All</button>
+          <button class="region-btn" data-region="Africa">Africa</button>
+          <button class="region-btn" data-region="Americas">Americas</button>
+          <button class="region-btn" data-region="Asia">Asia</button>
+          <button class="region-btn" data-region="Europe">Europe</button>
+          <button class="region-btn" data-region="Oceania">Oceania</button>
+          <button class="region-btn" data-region="Antarctic">Antarctic</button>
+        </div>
+      </section>
+
+      <div id="status-bar" class="status-bar" aria-live="polite"></div>
+
+      <div id="loading" class="loading" hidden>
+        <div class="loading__spinner"></div>
+        <p>Loading countries...</p>
+      </div>
+
+      <div id="error-state" class="error-state" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="8" x2="12" y2="12"/>
+          <line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+        <h2>Unable to load countries</h2>
+        <p id="error-message">Something went wrong. Please try again.</p>
+        <button id="retry-btn" class="btn btn--primary">Try Again</button>
+      </div>
+
+      <div id="empty-state" class="empty-state" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"/>
+          <path d="m21 21-4.35-4.35"/>
+          <line x1="8" y1="8" x2="14" y2="14"/>
+        </svg>
+        <h2>No countries found</h2>
+        <p>We couldn't find any countries matching your search or filter. Try a different name or region.</p>
+      </div>
+
+      <div id="country-grid" class="country-grid" role="list"></div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Country data from <a href="https://github.com/mledoze/countries" target="_blank" rel="noopener noreferrer">mledoze/countries</a> &amp; <a href="https://github.com/dr5hn/countries-states-cities-database" target="_blank" rel="noopener noreferrer">dr5hn/countries-states-cities-database</a></p>
+    </div>
+  </footer>
+
+  <script src="js/app.js" type="module"></script>
+</body>
+</html>
